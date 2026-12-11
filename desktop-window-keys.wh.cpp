@@ -46,6 +46,12 @@ Windows blocks injected keys to elevated (administrator) windows unless the mod 
 with UIAccess, which Windhawk 2.0 provides through the `windhawk-mod-uiaccess.exe`
 host; on Windhawk 1.7.3 a wrap from an elevated window slides the opposite way.
 
+Known limitation: Windows (UI Privilege Isolation, UIPI) stops a normal process from
+injecting input into, or changing the z-order of, windows that run as administrator. The
+hotkeys themselves still work on such windows, but the pin dot of an elevated window is
+shown only while that window is in front, and the wrap animation above is affected.
+Windhawk 1.7.x runs the mod at normal privilege, so the mod cannot lift this itself.
+
 If another program already owns a hotkey, the registration failure is written to the
 Windhawk log.
 
